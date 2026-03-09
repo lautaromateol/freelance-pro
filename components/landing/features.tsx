@@ -1,32 +1,76 @@
-import { FaCalendar, FaChartBar, FaFolder } from "react-icons/fa6";
-import { FeatureCard } from "./feature-card";
+import { BarChart3, CreditCard, Shield, TrendingUp, Users, Zap } from "lucide-react"
 
-export function Features() {
+const FEATURES = [
+  {
+    icon: <CreditCard className="h-6 w-6" />,
+    color: "bg-violet-100 text-violet-600 group-hover:bg-violet-600 group-hover:text-white",
+    title: "Expense Tracking",
+    desc: "Automatically categorize and track all your business expenses in one place.",
+  },
+  {
+    icon: <BarChart3 className="h-6 w-6" />,
+    color: "bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white",
+    title: "Financial Reports",
+    desc: "Generate detailed reports to understand your financial health at a glance.",
+  },
+  {
+    icon: <Shield className="h-6 w-6" />,
+    color: "bg-emerald-100 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white",
+    title: "Secure Storage",
+    desc: "Keep all your financial documents and receipts securely stored in the cloud.",
+  },
+  {
+    icon: <TrendingUp className="h-6 w-6" />,
+    color: "bg-sky-100 text-sky-600 group-hover:bg-sky-600 group-hover:text-white",
+    title: "Profit Insights",
+    desc: "See exactly where your money goes and identify opportunities to increase margins.",
+  },
+  {
+    icon: <Users className="h-6 w-6" />,
+    color: "bg-rose-100 text-rose-600 group-hover:bg-rose-600 group-hover:text-white",
+    title: "Client Management",
+    desc: "Organize clients, projects, and billing in one unified workspace.",
+  },
+  {
+    icon: <Zap className="h-6 w-6" />,
+    color: "bg-violet-100 text-violet-600 group-hover:bg-violet-600 group-hover:text-white",
+    title: "Instant Setup",
+    desc: "Go from sign-up to fully operational in under 4 minutes — no onboarding calls needed.",
+  },
+]
+
+export function FeaturesSection() {
   return (
-    <div className="flex justify-start w-full lg:w-[1280px] mx-auto px-4 lg:px-0 pt-8 pb-6">
-      <div className="w-full flex flex-col gap-y-4">
-        <div className="space-y-0.5">
-          <p className="text-sm font-semibold uppercase text-cyan-600">Features</p>
-          <h2 className="text-cyan-900 text-xl md:text-3xl font-bold antialised"> Manage your expenses, projects, track relevant information and more <i><u>effortlesly</u></i></h2>
+    <section id="features" className="py-28 bg-white">
+      <div className="container px-4 md:px-6">
+        <div className="flex flex-col items-center text-center space-y-4 mb-16">
+          <span className="inline-block rounded-full bg-violet-100 px-4 py-1.5 text-sm font-semibold text-violet-700 tracking-wide">
+            Features
+          </span>
+          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 md:text-5xl">
+            Everything you need,{" "}
+            <span className="text-violet-600">nothing you don&apos;t</span>
+          </h2>
+          <p className="mx-auto max-w-[600px] text-slate-500 text-lg leading-relaxed">
+            Our platform simplifies expense tracking, invoicing, and financial reporting so you can focus on what you do best.
+          </p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
-          <FeatureCard
-            title="Powerful Analytics at Your Fingertips"
-            description="Easily visualize your financial data with intuitive graphs and charts. Track your income, expenses, and trends to make informed decisions and optimize your freelance business."
-            icon={FaChartBar}
-          />
-          <FeatureCard
-            title="Seamless CSV Import"
-            description="Save time by importing your transaction history in just a few clicks. Our system processes your CSV files effortlessly, so you can focus on what matters most."
-            icon={FaFolder}
-          />
-          <FeatureCard
-            title="Project Deadlines Calendar"
-            description="Stay on top of your projects with a built-in calendar that highlights upcoming deadlines. Never miss a delivery date and manage your workload like a pro."
-            icon={FaCalendar}
-          />
+
+        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((feature) => (
+            <div
+              key={feature.title}
+              className="group relative overflow-hidden rounded-2xl border border-zinc-100 bg-white p-7 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:border-violet-200"
+            >
+              <div className={`flex h-12 w-12 items-center justify-center rounded-xl mb-5 transition-colors duration-200 ${feature.color}`}>
+                {feature.icon}
+              </div>
+              <h3 className="text-lg font-bold text-zinc-900 mb-2">{feature.title}</h3>
+              <p className="text-slate-500 text-sm leading-relaxed">{feature.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   )
 }
