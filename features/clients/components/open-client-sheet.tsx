@@ -45,8 +45,8 @@ export function OpenClientSheet() {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Update client</SheetTitle>
+        <SheetHeader className="border-b pb-4 mb-4">
+          <SheetTitle className="font-display text-xl">Update client</SheetTitle>
         </SheetHeader>
         {clientQuery.isLoading ? (
           <div className="space-y-2 mt-4">

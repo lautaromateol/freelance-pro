@@ -45,8 +45,8 @@ export function OpenCategorySheet() {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Update category</SheetTitle>
+        <SheetHeader className="border-b pb-4 mb-4">
+          <SheetTitle className="font-display text-xl">Update category</SheetTitle>
         </SheetHeader>
         {categoryQuery.isLoading ? (
           <div className="space-y-2 mt-4">

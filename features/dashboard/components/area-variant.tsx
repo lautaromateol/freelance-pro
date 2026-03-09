@@ -16,12 +16,12 @@ const chartConfig = {
   finances: {
     label: "Finances",
   },
-  expenses: {
-    label: "Expenses",
-    color: "hsl(var(--chart-1))",
-  },
   income: {
     label: "Income",
+    color: "hsl(var(--chart-1))",
+  },
+  expenses: {
+    label: "Expenses",
     color: "hsl(var(--chart-2))",
   },
 } satisfies ChartConfig

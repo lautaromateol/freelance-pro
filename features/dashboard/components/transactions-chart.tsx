@@ -20,11 +20,11 @@ export function TransactionsChart({ data, dateRange }: Props) {
   const [variant, setVariant] = useState<string>("area")
 
   return (
-    <Card className="border-none shadow-md">
+    <Card>
       <CardHeader className="flex lg:flex-row space-y-2 lg:space-y-0 items-center justify-between">
-        <div className="space-y-2">
-          <CardTitle className="text-xl">Transactions</CardTitle>
-          <CardDescription>{dateRange}</CardDescription>
+        <div className="space-y-1">
+          <CardTitle className="text-lg font-semibold">Transactions</CardTitle>
+          <CardDescription className="text-xs">{dateRange}</CardDescription>
         </div>
         <Select defaultValue={variant} onValueChange={(value: string) => setVariant(value)}>
           <SelectTrigger className="lg:w-auto rounded-lg self-start" aria-label="Select a variant">

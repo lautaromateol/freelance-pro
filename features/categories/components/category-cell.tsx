@@ -12,8 +12,8 @@ export function CategoryCell({ id, name }: Props) {
 
   if (id) {
     return (
-      <div role="button" onClick={() => onOpen(id)} className="flex items-center underline">
-        <p className="text-sm">{name}</p>
+      <div role="button" onClick={() => onOpen(id)} className="flex items-center cursor-pointer">
+        <p className="text-sm font-medium text-primary hover:underline underline-offset-4 transition-colors">{name}</p>
       </div>
     )
   }

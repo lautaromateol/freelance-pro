@@ -22,8 +22,8 @@ export function NewClientSheet() {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Create a new client</SheetTitle>
+        <SheetHeader className="border-b pb-4 mb-4">
+          <SheetTitle className="font-display text-xl">Create a new client</SheetTitle>
         </SheetHeader>
         <ClientForm onSubmit={onSubmit} disabled={isPending} defaultValues={{ name: "" }} />
       </SheetContent>

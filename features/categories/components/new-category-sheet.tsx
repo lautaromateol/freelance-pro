@@ -22,8 +22,8 @@ export function NewCategorySheet() {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Create a new category</SheetTitle>
+        <SheetHeader className="border-b pb-4 mb-4">
+          <SheetTitle className="font-display text-xl">Create a new category</SheetTitle>
         </SheetHeader>
         <CategoryForm onSubmit={onSubmit} disabled={isPending} defaultValues={{ name: "" }} />
       </SheetContent>

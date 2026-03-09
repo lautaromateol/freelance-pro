@@ -45,8 +45,8 @@ export function OpenAccountSheet() {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Update account</SheetTitle>
+        <SheetHeader className="border-b pb-4 mb-4">
+          <SheetTitle className="font-display text-xl">Update account</SheetTitle>
         </SheetHeader>
         {accountQuery.isLoading ? (
           <div className="space-y-2 mt-4">

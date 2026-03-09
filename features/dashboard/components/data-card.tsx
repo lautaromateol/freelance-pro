@@ -5,13 +5,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { cn, convertToCurrency, formatPercentage } from "@/lib/utils"
 
 const boxVariant = cva(
-  "rounded-md p-3",
+  "flex h-12 w-12 items-center justify-center rounded-xl transition-colors",
   {
     variants: {
       variant: {
-        default: "bg-blue-500/20",
-        success: "bg-emerald-500/20",
-        danger: "bg-rose-500/20"
+        default: "bg-primary/10 text-primary",
+        success: "bg-emerald-500/10 text-emerald-600",
+        danger: "bg-rose-500/10 text-rose-600"
       }
     },
     defaultVariants: {
@@ -21,13 +21,13 @@ const boxVariant = cva(
 )
 
 const iconVariant = cva(
-  "size-6",
+  "size-5",
   {
     variants: {
       variant: {
-        default: "fill-blue-500",
-        success: "fill-emerald-500",
-        danger: "fill-rose-500"
+        default: "text-primary",
+        success: "text-emerald-600",
+        danger: "text-rose-600"
       }
     },
     defaultVariants: {
@@ -49,18 +49,18 @@ interface DataProps extends BoxVariant, IconVariant {
 
 export function DataCard({ title, amount, percentageChange, dateRange, icon: Icon, variant }: DataProps) {
   return (
-    <Card className="shadow-md border-none">
-      <CardHeader className="flex flex-row items-center justify-between gap-x-4">
-        <div className="space-y-2">
-          <CardTitle className="text-xl">{title}</CardTitle>
-          <CardDescription>{dateRange}</CardDescription>
+    <Card className="transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5">
+      <CardHeader className="flex flex-row items-start justify-between gap-x-4">
+        <div className="space-y-1">
+          <CardTitle className="text-base font-semibold text-muted-foreground">{title}</CardTitle>
+          <CardDescription className="text-xs">{dateRange}</CardDescription>
         </div>
         <div className={cn(boxVariant({ variant }))}>
           <Icon className={cn(iconVariant({ variant }))} />
         </div>
       </CardHeader>
-      <CardContent className="space-y-2">
-        <p className="font-bold text-xl">
+      <CardContent className="space-y-1.5">
+        <p className="font-display font-bold text-2xl tracking-tight">
           <Countup
             preserveValue
             decimals={2}
@@ -72,12 +72,12 @@ export function DataCard({ title, amount, percentageChange, dateRange, icon: Ico
         </p>
         {percentageChange ? (
           <p className={cn(
-            "texts-sm",
-            percentageChange > 0 ? "text-emerald-500" :
-              percentageChange < 0 ? "text-rose-500" :
+            "text-xs font-medium",
+            percentageChange > 0 ? "text-emerald-600" :
+              percentageChange < 0 ? "text-rose-600" :
                 "text-muted-foreground"
           )}>
-            {formatPercentage(percentageChange, { addPrefix: percentageChange > 0 })} from last period.
+            {formatPercentage(percentageChange, { addPrefix: percentageChange > 0 })} from last period
           </p>
         ) : null}
       </CardContent>
