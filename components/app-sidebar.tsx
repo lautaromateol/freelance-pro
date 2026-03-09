@@ -45,7 +45,7 @@ export function AppSidebar() {
       <SidebarHeader className="pb-0">
         {/* Brand */}
         <div className="flex items-center px-3 pt-4 pb-2">
-          <Logo textClassName="text-sidebar-foreground" />
+          <Logo />
         </div>
         {/* User */}
         <UserCard />

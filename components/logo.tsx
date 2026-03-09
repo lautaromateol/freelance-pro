@@ -1,12 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-interface LogoProps {
-  textClassName?: string;
-  showText?: boolean;
-}
-
-export function Logo({ textClassName, showText = true }: LogoProps) {
+export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-x-2.5 group select-none">
       <div className="relative size-8 shrink-0">
