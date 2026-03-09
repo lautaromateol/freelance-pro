@@ -9,28 +9,35 @@ export function UserCard() {
 
   if (!isLoaded) {
     return (
-      <div className="flex items-center gap-x-2 px-2 mt-6">
-        <Skeleton className="rounded-full size-10" />
-        <div className="space-y-0.5">
-          <Skeleton className="w-24 h-4" />
-          <Skeleton className="w-28 h-4" />
+      <div className="flex items-center gap-x-3 px-3 mt-4 mb-2">
+        <Skeleton className="rounded-full size-9 shrink-0 bg-sidebar-accent" />
+        <div className="space-y-1.5 flex-1">
+          <Skeleton className="w-24 h-3 bg-sidebar-accent" />
+          <Skeleton className="w-32 h-3 bg-sidebar-accent" />
         </div>
       </div>
     )
   }
 
   return (
-    <div className="flex items-center gap-x-2 px-2 mt-6">
-      <Image
-        src={user?.imageUrl || ""}
-        alt={user?.firstName || ""}
-        width={40}
-        height={40}
-        className="rounded-full"
-      />
-      <div className="space-y-0">
-        <p className="text-sm">{user?.firstName} {user?.lastName}</p>
-        <p className="text-xs text-neutral-500">{user?.emailAddresses[0].emailAddress}</p>
+    <div className="flex items-center gap-x-3 px-3 mt-4 mb-2">
+      <div className="relative shrink-0">
+        <Image
+          src={user?.imageUrl || ""}
+          alt={user?.firstName || ""}
+          width={36}
+          height={36}
+          className="rounded-full ring-2 ring-sidebar-primary/40"
+        />
+        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-sidebar-background" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold text-sidebar-foreground truncate">
+          {user?.firstName} {user?.lastName}
+        </p>
+        <p className="text-xs text-sidebar-muted-foreground truncate">
+          {user?.emailAddresses[0].emailAddress}
+        </p>
       </div>
     </div>
   )

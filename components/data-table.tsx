@@ -24,6 +24,7 @@ import {
 import { Button } from "./ui/button"
 import { Dispatch, SetStateAction, useState } from "react"
 import { Input } from "./ui/input"
+import { Trash2 } from "lucide-react"
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
@@ -62,75 +63,97 @@ export function DataTable<TData, TValue>({
     },
   })
 
+  const selectedCount = table.getFilteredSelectedRowModel().rows.length
+  const totalCount = table.getFilteredRowModel().rows.length
+
   return (
-    <div>
-      <div className="flex items-center justify-between py-4">
+    <div className="space-y-4">
+      {/* Filter + bulk delete bar */}
+      <div className="flex items-center justify-between gap-x-3">
         <Input
           placeholder={`Filter by ${filterKey}...`}
           value={(table.getColumn(filterKey)?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn(filterKey)?.setFilterValue(event.target.value)
           }
-          className="max-w-sm"
+          className="max-w-xs"
         />
-        <Button
-          variant="outline"
-          disabled={table.getFilteredSelectedRowModel().rows.length === 0 || disabled}
-          onClick={() => {
-            const rows = table.getFilteredSelectedRowModel().rows
-            onDelete(rows, setRowSelection)
-          }}
-        >
-          Delete ({table.getFilteredSelectedRowModel().rows.length}/{table.getFilteredRowModel().rows.length})
-        </Button>
+        {selectedCount > 0 && (
+          <Button
+            variant="destructive"
+            size="sm"
+            disabled={disabled}
+            onClick={() => {
+              const rows = table.getFilteredSelectedRowModel().rows
+              onDelete(rows, setRowSelection)
+            }}
+            className="gap-x-1.5"
+          >
+            <Trash2 className="size-3.5" />
+            Delete {selectedCount}
+          </Button>
+        )}
       </div>
-      <Table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => {
-                return (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
-                  </TableHead>
-                )
-              })}
-            </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                data-state={row.getIsSelected() && "selected"}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
+
+      {/* Table */}
+      <div className="rounded-xl border border-border overflow-hidden">
+        <Table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <TableRow key={headerGroup.id} className="bg-secondary/60 hover:bg-secondary/60">
+                {headerGroup.headers.map((header) => {
+                  return (
+                    <TableHead
+                      key={header.id}
+                      className="text-xs font-semibold uppercase tracking-wider text-muted-foreground py-3"
+                    >
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(
+                          header.column.columnDef.header,
+                          header.getContext()
+                        )}
+                    </TableHead>
+                  )
+                })}
               </TableRow>
-            ))
+            ))}
+          </TableHeader>
+          <TableBody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow
+                  key={row.id}
+                  data-state={row.getIsSelected() && "selected"}
+                  className="transition-colors hover:bg-primary/[0.04] data-[state=selected]:bg-primary/[0.07]"
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id} className="py-3">
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground text-sm">
+                  No results found.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between">
+        <p className="text-xs text-muted-foreground">
+          {selectedCount > 0 ? (
+            <>{selectedCount} of {totalCount} row(s) selected</>
           ) : (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="h-24 text-center">
-                No results.
-              </TableCell>
-            </TableRow>
+            <>{totalCount} row(s)</>
           )}
-        </TableBody>
-      </Table>
-      <div className="flex items-center justify-between py-4">
-        <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
-        </div>
+        </p>
         <div className="flex items-center gap-x-2">
           <Button
             variant="outline"
