@@ -22,9 +22,9 @@ export default function ClientsPage() {
   if (clientsQuery.isPending) {
     return (
       <div className="max-w-screen-2xl mx-auto">
-        <Card className="shadow-none">
+        <Card>
           <CardHeader>
-            <CardTitle>Your clients</CardTitle>
+            <CardTitle className="font-display text-2xl">Your clients</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-[500px] w-full flex items-center justify-center">
@@ -39,20 +39,17 @@ export default function ClientsPage() {
   return (
     <div className="max-w-screen-2xl mx-auto">
       <ConfirmDialog />
-      <Card className="shadow-none">
+      <Card>
         <CardHeader>
           <div className="flex flex-col lg:flex-row gap-y-4 lg:gap-y-0 items-center justify-between">
-            <CardTitle>Your clients</CardTitle>
+            <CardTitle className="font-display text-2xl">Your clients</CardTitle>
             <Button
-              className="flex items-center"
               size="sm"
-              variant="outline"
               onClick={onOpen}
+              className="gap-x-1.5"
             >
-              <p className="text-sm font-medium">
-                Add Client
-              </p>
               <PlusIcon className="size-4" />
+              Add Client
             </Button>
           </div>
         </CardHeader>

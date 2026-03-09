@@ -1,38 +1,44 @@
 "use client"
-import { Logo } from "@/components/logo";
-import { SignUp, useSignUp } from "@clerk/nextjs";
+import { SignUp } from "@clerk/nextjs";
 import Link from "next/link";
 
 export default function SignUpPage() {
-
-  const { isLoaded } = useSignUp()
-
-  if (isLoaded) {
-    return (
-      <div className="flex flex-col items-center rounded-md bg-white shadow-md px-2 py-6 min-h-56">
-        <Logo />
+  return (
+    <div className="flex flex-col items-center gap-y-4 w-full max-w-sm">
+      <div className="w-full rounded-2xl border border-border bg-white shadow-card overflow-hidden">
         <SignUp appearance={{
+          variables: {
+            colorPrimary: "hsl(263, 67%, 44%)",
+            borderRadius: "0.75rem",
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+          },
           elements: {
+            rootBox: {
+              width: "100%",
+            },
             card: {
-              paddingTop: "8px",
               boxShadow: "none",
-              border: "none"
+              border: "none",
+              borderRadius: "0",
+              maxWidth: "none",
             },
             cardBox: {
               boxShadow: "none",
-              border: "none"
+              border: "none",
+              width: "100%",
             },
             footer: {
-              display: "none"
-            }
+              display: "none",
+            },
           }
         }} />
-        <Link href="/sign-in" className="text-sm text-neutral-500 underline">
-          Already registered? Sign in now
-        </Link>
       </div>
-    )
-  }
-
-  return null
+      <p className="text-sm text-muted-foreground">
+        Already have an account?{" "}
+        <Link href="/sign-in" className="font-semibold text-primary hover:underline underline-offset-4">
+          Sign in now
+        </Link>
+      </p>
+    </div>
+  )
 }

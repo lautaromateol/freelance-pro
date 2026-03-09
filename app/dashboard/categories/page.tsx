@@ -22,13 +22,13 @@ export default function CategoriesPage() {
   if (categoriesQuery.isPending) {
     return (
       <div className="max-w-screen-2xl mx-auto">
-        <Card className="shadow-none">
+        <Card className="">
           <CardHeader>
-            <CardTitle>Your categories</CardTitle>
+            <CardTitle className="font-display text-2xl">Your categories</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-[500px] w-full flex items-center justify-center">
-              <Loader2 className="size-6 text-slate-300 animate-spin" />
+              <Loader2 className="size-6 text-muted-foreground animate-spin" />
             </div>
           </CardContent>
         </Card>
@@ -39,20 +39,17 @@ export default function CategoriesPage() {
   return (
     <div className="max-w-screen-2xl mx-auto">
       <ConfirmDialog />
-      <Card className="shadow-none">
+      <Card className="">
         <CardHeader>
           <div className="flex flex-col lg:flex-row gap-y-4 lg:gap-y-0 items-center justify-between">
-            <CardTitle>Your categories</CardTitle>
+            <CardTitle className="font-display text-2xl">Your categories</CardTitle>
             <Button
-              className="flex items-center"
               size="sm"
-              variant="outline"
               onClick={onOpen}
+              className="gap-x-1.5"
             >
-              <p className="text-sm font-medium">
-                Add Category
-              </p>
               <PlusIcon className="size-4" />
+              Add Category
             </Button>
           </div>
         </CardHeader>

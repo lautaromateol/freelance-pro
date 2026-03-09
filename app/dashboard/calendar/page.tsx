@@ -28,27 +28,31 @@ export default function CalendarPage() {
         role="button"
         onClick={() => onOpen(id)}
         className={cn(
-          "rounded-md shadow-sm border border-l-4 px-2 py-1 w-full",
-          isBefore(date, new Date()) ? "border-l-rose-500" : "border-l-emerald-500"
+          "rounded-lg border border-l-4 px-2 py-1 w-full transition-opacity hover:opacity-80 cursor-pointer",
+          isBefore(date, new Date())
+            ? "border-l-rose-500 bg-rose-50 text-rose-900 border-rose-200"
+            : "border-l-primary bg-primary/5 text-primary border-primary/20"
         )}
       >
-        <p className="text-base">
-          {title}
-        </p>
-        <p className="text-xs font-medium">
-          Release date
-        </p>
+        <p className="text-sm font-semibold truncate">{title}</p>
+        <p className="text-xs font-medium opacity-70">Release date</p>
       </div>
     )
   }, [onOpen])
 
   return (
-    <FullCalendar
-      plugins={[dayGridPlugin]}
-      initialView="dayGridMonth"
-      events={events}
-      eventContent={renderEventContent}
-    />
+    <div className="rounded-2xl border border-border bg-white p-4 shadow-card">
+      <FullCalendar
+        plugins={[dayGridPlugin]}
+        initialView="dayGridMonth"
+        events={events}
+        eventContent={renderEventContent}
+        headerToolbar={{
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth',
+        }}
+      />
+    </div>
   )
 }
-

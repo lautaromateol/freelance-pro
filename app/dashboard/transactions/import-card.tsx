@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ImportTable } from "./import-table"
 import { convertAmountToMilliunits } from "@/lib/utils"
-import { format, parse } from "date-fns"
+import { format, isValid, parse } from "date-fns"
+import { toast } from "sonner"
 
 type Props = {
   data: string[][]
@@ -13,13 +14,33 @@ type Props = {
   onSubmit: (data: any) => void
 }
 
-const dateFormat = "yyyy-MM-dd HH:mm:ss"
+const DATE_FORMATS = [
+  "yyyy-MM-dd HH:mm:ss",
+  "yyyy-MM-dd",
+  "MM/dd/yyyy",
+  "dd/MM/yyyy",
+  "M/d/yyyy",
+]
+
 const outputFormat = "yyyy-MM-dd"
 
 const requiredOptions = ["amount", "date", "payee"]
+const optionalOptions = ["notes"]
 
 type SelectedColumnsState = {
   [key: string]: string | null
+}
+
+function parseDate(dateString: string): Date {
+  const clean = dateString.trim()
+  for (const fmt of DATE_FORMATS) {
+    const parsed = parse(clean, fmt, new Date())
+    if (isValid(parsed)) return parsed
+  }
+  // Fallback: let the JS engine try (covers ISO 8601, RFC 2822, etc.)
+  const fallback = new Date(clean)
+  if (isValid(fallback)) return fallback
+  throw new Error(`Unrecognized date format: "${dateString}"`)
 }
 
 export function ImportCard({ onCancel, onSubmit, data }: Props) {
@@ -29,7 +50,9 @@ export function ImportCard({ onCancel, onSubmit, data }: Props) {
 
   const [selectedColumns, setSelectedColumns] = useState<SelectedColumnsState>({})
 
-  const progress = Object.values(selectedColumns).filter(Boolean).length
+  const progress = Object.values(selectedColumns).filter(
+    (value) => value !== null && requiredOptions.includes(value as string)
+  ).length
 
   function handleSelectColumnsChange(columnIndex: number, value: string) {
     setSelectedColumns((prev) => {
@@ -48,37 +71,44 @@ export function ImportCard({ onCancel, onSubmit, data }: Props) {
   }
 
   function handleContinue() {
-    const mappedData = {
-      headers: headers.map((_header, index) => {
-        return selectedColumns[`column_${index}`] || null
-      }),
-      body: body.map((cell) => {
-        const formattedRow = cell.map((cell, index) => {
-          return selectedColumns[`column_${index}`] ? cell : null
-        })
-        
-        return formattedRow.every((item) => item === null) ? [] : formattedRow
-      }).filter((item) => item.length > 0)
+    try {
+      const mappedData = {
+        headers: headers.map((_header, index) => {
+          return selectedColumns[`column_${index}`] || null
+        }),
+        body: body.map((cell) => {
+          const formattedRow = cell.map((cell, index) => {
+            return selectedColumns[`column_${index}`] ? cell : null
+          })
+
+          return formattedRow.every((item) => item === null) ? [] : formattedRow
+        }).filter((item) => item.length > 0)
+      }
+
+      const arrayOfData = mappedData.body.map((row) => {
+        return row.reduce((acc: any, item, index) => {
+          const header = mappedData.headers[index]
+          if(header) {
+            acc[header] = item
+          }
+
+          return acc
+        }, {})
+      })
+
+      const formattedData = arrayOfData
+        .filter((item) => item.date?.trim() && item.amount?.trim() && item.payee?.trim())
+        .map((item) => ({
+          ...item,
+          amount: convertAmountToMilliunits(parseFloat(item.amount)),
+          date: format(parseDate(item.date), outputFormat)
+        }))
+
+      onSubmit(formattedData)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Failed to process CSV data."
+      toast.error("Import failed", { description: message })
     }
-    
-    const arrayOfData = mappedData.body.map((row) => {
-      return row.reduce((acc: any, item, index) => {
-        const header = mappedData.headers[index]
-        if(header) {
-          acc[header] = item
-        }
-        
-        return acc
-      }, {})
-    })
-
-    const formattedData = arrayOfData.map((item) => ({
-      ...item,
-      amount: convertAmountToMilliunits(item.amount),
-      date: format(parse(item.date, dateFormat, new Date()), outputFormat)
-    }))
-
-    onSubmit(formattedData)
   }
 
   return (
@@ -115,6 +145,7 @@ export function ImportCard({ onCancel, onSubmit, data }: Props) {
             headers={headers}
             body={body}
             requiredOptions={requiredOptions}
+            optionalOptions={optionalOptions}
             onChange={handleSelectColumnsChange}
             selectedColumns={selectedColumns}
           />
