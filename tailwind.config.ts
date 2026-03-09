@@ -10,13 +10,27 @@ export default {
 		"./features/**/*.{js,ts,jsx,tsx,mdx}"
 	],
 	theme: {
+		container: {
+			center: true,
+			padding: "1.5rem",
+		},
 		extend: {
+			fontFamily: {
+				sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+				display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+				mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
+			},
 			colors: {
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
-				shade: '#99e9f2',
-				main: '#22b8cf',
-				tint: '#0b7285',
+				/* Brand palette */
+				shade: '#c4b5fd',   /* violet-300 */
+				main: '#7c3aed',    /* violet-600 */
+				tint: '#4c1d95',    /* violet-900 */
+				amber: {
+					brand: '#f59e0b',
+					light: '#fef3c7',
+				},
 				card: {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
@@ -70,7 +84,17 @@ export default {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'
-			}
+			},
+			boxShadow: {
+				'violet-glow': '0 0 40px hsl(263 67% 44% / 0.25)',
+				'card-hover': '0 8px 30px hsl(240 10% 4% / 0.08)',
+				'card': '0 1px 3px hsl(240 10% 4% / 0.06), 0 1px 2px hsl(240 10% 4% / 0.04)',
+			},
+			backgroundImage: {
+				'hero-gradient': 'linear-gradient(135deg, hsl(263 55% 9%), hsl(263 60% 14%), hsl(240 60% 16%))',
+				'cta-gradient': 'linear-gradient(135deg, hsl(37 91% 55%), hsl(263 67% 55%))',
+				'violet-subtle': 'linear-gradient(180deg, hsl(263 67% 44% / 0.05), transparent)',
+			},
 		}
 	},
 	plugins: [require("tailwindcss-animate")],

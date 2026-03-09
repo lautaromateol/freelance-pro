@@ -3,117 +3,136 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 @layer base {
   :root {
-    --background: 186 30% 98%;
-    --foreground: 186 95% 10%;
+    /* Backgrounds */
+    --background: 240 5% 99%;
+    --foreground: 240 10% 4%;
+
+    /* Cards & Popovers */
     --card: 0 0% 100%;
-    --card-foreground: 186 95% 10%;
+    --card-foreground: 240 10% 4%;
     --popover: 0 0% 100%;
-    --popover-foreground: 186 95% 10%;
-    --primary: 186 92% 41%;
-    --primary-foreground: 186 5% 98%;
-    --secondary: 186 40% 96%;
-    --secondary-foreground: 186 92% 41%;
-    --muted: 186 40% 96%;
-    --muted-foreground: 186 30% 45%;
-    --accent: 186 70% 85%;
-    --accent-foreground: 186 95% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 186 5% 98%;
-    --border: 186 30% 90%;
-    --input: 186 30% 90%;
-    --ring: 186 92% 41%;
-    --chart-1: 186 70% 50%;
-    --chart-2: 186 60% 60%;
-    --chart-3: 186 50% 70%;
-    --chart-4: 186 40% 80%;
-    --chart-5: 186 30% 90%;
-    --radius: 0.5rem;
+    --popover-foreground: 240 10% 4%;
 
-    /* Enhanced outline button variables using lighter cyan colors */
-    --outline-default: 186 85% 96%;
-    --outline-hover: 186 80% 93%;
-    --outline-border: 186 70% 85%;
-    --outline-foreground: 186 80% 35%;
+    /* Primary — Deep Violet */
+    --primary: 263 67% 44%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Sidebar variables */
-    --sidebar-background: 186 30% 98%;
-    --sidebar-foreground: 186 60% 25%;
-    --sidebar-primary: 186 80% 35%;
-    --sidebar-primary-foreground: 186 5% 98%;
-    --sidebar-accent: 186 75% 90%;
-    --sidebar-accent-foreground: 186 80% 35%;
-    --sidebar-border: 186 40% 85%;
-    --sidebar-ring: 186 70% 45%;
-    --sidebar-muted: 186 20% 85%;
-    --sidebar-muted-foreground: 186 40% 45%;
-    --sidebar-hover: 186 75% 93%;
-    --sidebar-active: 186 80% 35%;
-    --sidebar-active-foreground: 186 5% 98%;
-    --sidebar-icon: 186 60% 45%;
-    --sidebar-icon-hover: 186 70% 35%;
-    --sidebar-icon-active: 186 5% 98%;
-    --sidebar-divider: 186 30% 90%;
-    --sidebar-button-hover: 186 75% 93%;
-    --sidebar-dropdown-hover: 186 70% 95%;
+    /* Secondary — Zinc surface */
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 4%;
+
+    /* Muted */
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    /* Accent — Warm Amber */
+    --accent: 37 91% 55%;
+    --accent-foreground: 240 10% 4%;
+
+    /* Destructive — Rose */
+    --destructive: 347 77% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border & Input */
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 263 67% 44%;
+
+    /* Charts — 5 distinct hues */
+    --chart-1: 263 67% 55%;
+    --chart-2: 37 91% 55%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 199 89% 48%;
+    --chart-5: 347 77% 50%;
+
+    /* Border radius */
+    --radius: 0.75rem;
+
+    /* Outline button variables */
+    --outline-default: 263 60% 97%;
+    --outline-hover: 263 60% 94%;
+    --outline-border: 263 40% 75%;
+    --outline-foreground: 263 67% 44%;
+
+    /* Sidebar — Dark violet */
+    --sidebar-background: 263 55% 9%;
+    --sidebar-foreground: 240 5% 85%;
+    --sidebar-primary: 263 67% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 263 40% 20%;
+    --sidebar-accent-foreground: 240 5% 90%;
+    --sidebar-border: 263 35% 16%;
+    --sidebar-ring: 263 67% 55%;
+    --sidebar-muted: 263 30% 22%;
+    --sidebar-muted-foreground: 240 5% 60%;
+    --sidebar-hover: 263 40% 18%;
+    --sidebar-active: 263 67% 65%;
+    --sidebar-active-foreground: 0 0% 100%;
+    --sidebar-icon: 240 5% 65%;
+    --sidebar-icon-hover: 240 5% 85%;
+    --sidebar-icon-active: 0 0% 100%;
+    --sidebar-divider: 263 35% 16%;
+    --sidebar-button-hover: 263 40% 18%;
+    --sidebar-dropdown-hover: 263 35% 22%;
   }
 
   .dark {
-    --background: 186 95% 10%;
-    --foreground: 186 5% 98%;
-    --card: 186 95% 10%;
-    --card-foreground: 186 5% 98%;
-    --popover: 186 95% 10%;
-    --popover-foreground: 186 5% 98%;
-    --primary: 186 92% 41%;
-    --primary-foreground: 186 5% 98%;
-    --secondary: 186 50% 15%;
-    --secondary-foreground: 186 5% 98%;
-    --muted: 186 50% 15%;
-    --muted-foreground: 186 30% 70%;
-    --accent: 186 50% 25%;
-    --accent-foreground: 186 5% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 186 5% 98%;
-    --border: 186 50% 15%;
-    --input: 186 50% 15%;
-    --ring: 186 92% 41%;
-    --chart-1: 186 70% 50%;
-    --chart-2: 186 60% 45%;
-    --chart-3: 186 50% 40%;
-    --chart-4: 186 40% 35%;
-    --chart-5: 186 30% 30%;
+    --background: 240 10% 4%;
+    --foreground: 240 5% 96%;
+    --card: 240 8% 7%;
+    --card-foreground: 240 5% 96%;
+    --popover: 240 8% 7%;
+    --popover-foreground: 240 5% 96%;
+    --primary: 263 67% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 6% 13%;
+    --secondary-foreground: 240 5% 96%;
+    --muted: 240 6% 13%;
+    --muted-foreground: 240 4% 55%;
+    --accent: 37 91% 55%;
+    --accent-foreground: 240 10% 4%;
+    --destructive: 347 62% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 16%;
+    --input: 240 6% 16%;
+    --ring: 263 67% 60%;
+    --chart-1: 263 67% 65%;
+    --chart-2: 37 91% 60%;
+    --chart-3: 160 84% 45%;
+    --chart-4: 199 89% 55%;
+    --chart-5: 347 77% 58%;
 
-    /* Dark mode outline button variables */
-    --outline-default: 186 50% 15%;
-    --outline-hover: 186 60% 20%;
-    --outline-border: 186 70% 45%;
-    --outline-foreground: 186 70% 85%;
+    /* Dark mode outline button */
+    --outline-default: 263 40% 14%;
+    --outline-hover: 263 45% 18%;
+    --outline-border: 263 40% 40%;
+    --outline-foreground: 263 60% 70%;
 
-    /* Dark mode sidebar variables */
-    --sidebar-background: 186 80% 8%;
-    --sidebar-foreground: 186 30% 90%;
-    --sidebar-primary: 186 70% 45%;
-    --sidebar-primary-foreground: 186 5% 98%;
-    --sidebar-accent: 186 60% 15%;
-    --sidebar-accent-foreground: 186 30% 90%;
-    --sidebar-border: 186 50% 20%;
-    --sidebar-ring: 186 70% 45%;
-    --sidebar-muted: 186 40% 25%;
-    --sidebar-muted-foreground: 186 30% 70%;
-    --sidebar-hover: 186 70% 12%;
-    --sidebar-active: 186 70% 45%;
-    --sidebar-active-foreground: 186 5% 98%;
-    --sidebar-icon: 186 40% 75%;
-    --sidebar-icon-hover: 186 50% 85%;
-    --sidebar-icon-active: 186 5% 98%;
-    --sidebar-divider: 186 50% 20%;
-    --sidebar-button-hover: 186 70% 12%;
-    --sidebar-dropdown-hover: 186 65% 15%;
+    /* Dark mode sidebar — stays dark */
+    --sidebar-background: 263 55% 6%;
+    --sidebar-foreground: 240 5% 85%;
+    --sidebar-primary: 263 67% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 263 40% 16%;
+    --sidebar-accent-foreground: 240 5% 90%;
+    --sidebar-border: 263 35% 13%;
+    --sidebar-ring: 263 67% 55%;
+    --sidebar-muted: 263 30% 18%;
+    --sidebar-muted-foreground: 240 5% 60%;
+    --sidebar-hover: 263 40% 14%;
+    --sidebar-active: 263 67% 65%;
+    --sidebar-active-foreground: 0 0% 100%;
+    --sidebar-icon: 240 5% 65%;
+    --sidebar-icon-hover: 240 5% 85%;
+    --sidebar-icon-active: 0 0% 100%;
+    --sidebar-divider: 263 35% 13%;
+    --sidebar-button-hover: 263 40% 14%;
+    --sidebar-dropdown-hover: 263 35% 18%;
   }
 }
 
@@ -125,20 +144,63 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+  }
 }
 
-/* Button styles */
+@layer utilities {
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-sans-ui {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+
+/* Button outline style */
 .btn-outline {
   @apply bg-[hsl(var(--outline-default))] text-[hsl(var(--outline-foreground))] border-[hsl(var(--outline-border))] hover:bg-[hsl(var(--outline-hover))] hover:border-[hsl(var(--outline-border))];
 }
 
-/* Calendar styles */
+/* FullCalendar styles */
 .fc .fc-button {
-  @apply capitalize inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors bg-primary text-primary-foreground;
+  @apply capitalize inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-colors bg-primary text-primary-foreground;
 }
 
 .fc .fc-button:hover {
-  @apply hover:bg-primary/90;
+  @apply opacity-90;
 }
 
 .fc .fc-button:focus {
@@ -146,6 +208,24 @@ body {
 }
 
 .fc .fc-button:disabled {
-  @apply disabled:pointer-events-none disabled:opacity-50;
+  @apply pointer-events-none opacity-50;
 }
 
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  @apply opacity-100;
+}
+
+/* FullCalendar header toolbar */
+.fc .fc-toolbar-title {
+  @apply text-lg font-semibold;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.fc .fc-daygrid-event {
+  @apply rounded-md text-xs font-medium;
+}
+
+/* Table hover - violet tint */
+.table-row-hover:hover {
+  background-color: hsl(263 67% 44% / 0.04);
+}
